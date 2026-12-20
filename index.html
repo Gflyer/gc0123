@@ -365,7 +365,7 @@ opener.onclick=()=>move(step===0?1:2);
 if($('#bgm')&&$('#music')){
  const audio=$('#bgm'),music=$('#music'),hint=$('#musicHint');
  let musicRequested=false,hintTimer,loadingTimer;
- let want=false,loading=false,readyForSound=false,fullTrack='',intro='',generation=0;
+ let continueSong=null,want=false,loading=false,readyForSound=false,fullTrack='',intro='',generation=0;
  function musicHint(message){
   clearTimeout(hintTimer);
   hint.textContent=message;
@@ -412,9 +412,10 @@ if($('#bgm')&&$('#music')){
   const reset=()=>{clearTimeout(timer);timer=setTimeout(()=>controller.abort(),45000)};
   reset();
   try{
-   const reply=await fetch('.'+sound.path,{priority:'low',referrerPolicy:'no-referrer',credentials:'omit',signal:controller.signal});
+   const request=path=>fetch('.'+path,{priority:'low',referrerPolicy:'no-referrer',credentials:'omit',signal:controller.signal});
+   let reply=await request(sound.intro);
    if(!reply.ok)throw Error('Audio unavailable');
-   const stream=reply.body?.getReader();
+   let stream=reply.body?.getReader();
    let bytes=stream?new Uint8Array(0):new Uint8Array(await reply.arrayBuffer());
    let src=null,queue=null;
    const parts=[];
@@ -432,6 +433,17 @@ if($('#bgm')&&$('#music')){
     }catch{queue=null;readyForSound=false}
    }
    for(let i=0;i*sound.chunk<sound.length;i++){
+    if(i===2){
+     // Keep only the opening buffered while the invitation is closed.
+     clearTimeout(timer);
+     if(!musicRequested)await new Promise(resolve=>{continueSong=resolve});
+     if(turn!==generation)return;
+     continueSong=null;reset();
+     reply=await request(sound.path);
+     if(!reply.ok)throw Error('Audio unavailable');
+     stream=reply.body?.getReader();
+     bytes=stream?new Uint8Array(0):new Uint8Array(await reply.arrayBuffer());
+    }
     const n=Math.min(sound.chunk,sound.length-i*sound.chunk)+28;
     while(bytes.length<n){
      if(!stream)throw Error('Truncated music');
@@ -472,6 +484,7 @@ if($('#bgm')&&$('#music')){
  }
  function startMusic(){
   musicRequested=true;want=true;
+  if(continueSong){const resume=continueSong;continueSong=null;resume()}
   if(audio.error){readyForSound=false;fullTrack='';loading=false}
   if(!loading&&!fullTrack)loadSong();
   play();
@@ -611,7 +624,7 @@ async function openLetter(){
   const timeout=setTimeout(()=>{if(controller)controller.abort()},30000);
   let raw;
   try{
-   raw=await unlock(gzip?'/hd/541df7e6cb3b667fcdc90d1f9ed7a79d.bin':'/hd/5e9411b768f868961e413c17317204b9.bin',gzip?'cover.gz':'cover',true,controller&&controller.signal);
+   raw=await unlock(gzip?'/hd/76a972d917abddb8420a373a92f94861.bin':'/hd/66086b443dbc4b9ce5668f88faeb63d7.bin',gzip?'cover.gz':'cover',true,controller&&controller.signal);
   }finally{clearTimeout(timeout)}
   const header=new DataView(raw.buffer);
   const p=8+header.getUint32(0),q=p+header.getUint32(4);
