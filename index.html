@@ -110,17 +110,9 @@ to{opacity:1;transform:none}}
 .glint{position:absolute;pointer-events:none;top:21.5%;bottom:18%;left:0;right:0;background:radial-gradient(ellipse,#fff9ed 0%,#fff9edaa 56%,transparent 75%);opacity:0}
 .glint.snap{animation:flash .3s backwards}
 @keyframes flash{0%,100%{opacity:0}24%{opacity:.9}}
-.save,.map,.copy{width:30%;height:10.5%;top:83%;touch-action:pan-y pinch-zoom}
+
 .feast.active .circleDate path{animation:drawCircle .74s .25s ease-out backwards}
 @keyframes drawCircle{0%{stroke-dasharray:0 280}100%{stroke-dasharray:280 280}}
-.save{left:4.4%}
-.map{left:35%}
-.copy{left:65.6%}
-.toast{position:absolute;bottom:15.5%;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;background:#70182a;color:#fff6e7;padding:.6em .95em;border-radius:.3em;text-align:center;font:15px/1.5 system-ui;z-index:10;pointer-events:none}
-.toast:empty{display:none}
-.fallback{position:absolute;bottom:12%;width:90%;left:5%;text-align:center;background:#fff6e6;color:#771d2d;padding:18px;box-shadow:0 3px 16px #39121926;font-size:16px;line-height:1.6;z-index:12}
-.fallback p{user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;margin:10px 0}
-.fallback button{padding:8px 12px;text-decoration:underline}
 .catch{top:7%;left:9%;width:84%;height:30%}
 .tap.back{top:93.5%;left:25%;width:50%;height:6.5%}
 .tap.toFeast{top:auto;bottom:env(safe-area-inset-bottom,0px);left:4%;width:92%;height:14%}
@@ -186,13 +178,44 @@ nav button[aria-current=true]:before{width:30px}
 
 #entry{position:fixed;inset:0;background:radial-gradient(ellipse at 54% 43%,#92223a,#600c20 62%,#470615);display:grid;place-content:center;justify-items:center;text-align:center;color:#f4d3a1;gap:15px}
 #entry svg{animation:breathe 1.8s infinite ease-in-out}#message{font-size:16px;letter-spacing:.08em;line-height:1.8;max-width:18em;margin:0 18px}#retry{padding:10px 22px;border:1px solid;border-radius:28px;font-size:16px}
+
+/* 喜宴操作，与小程序的三个入口同序。 */
+.feast .venue{left:8%;top:63.5%;width:84%;height:11%;-webkit-touch-callout:none}
+.acts{position:absolute;top:83%;height:10.5%;left:4%;width:92%;display:flex;align-items:stretch;color:var(--wine)}
+.acts button{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.62em;font-size:clamp(12px,calc(var(--size)*.041),22px);letter-spacing:.08em;line-height:1.25;touch-action:pan-y pinch-zoom;-webkit-touch-callout:none}
+.acts svg{height:1.42em;width:1.52em;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.acts button:active{opacity:.6;transform:translateY(1px)}
+#recovery{display:grid;justify-items:center;gap:14px;width:min(82vw,330px)}
+#recovery input,.manualCopy{font:16px/1.5 system-ui;display:block;width:100%;background:#fff9ef;border:1px solid #cfaf85;padding:10px 12px;border-radius:8px;color:#63172b;user-select:text;-webkit-user-select:text}
+#recovery button{padding:11px 24px;border-radius:26px;background:#f9e4c3;color:#650e21;letter-spacing:.1em}
+#entry{overflow:auto;align-content:safe center;padding:24px 0}
+#guestPanel{position:fixed;inset:0;background:#280a1485;z-index:90;display:flex;justify-content:center;align-items:flex-end;overscroll-behavior:contain}
+#guestPanel[hidden],#recovery[hidden]{display:none}
+.guestSheet{position:relative;width:min(100%,460px);max-height:92%;overflow-y:auto;overscroll-behavior:contain;box-shadow:0 -9px 42px #2609132b;border-radius:24px 24px 0 0;background:#fff7e9 var(--sheet) 50% 50%/cover;color:#681a2d;text-align:center;padding:26px 22px calc(22px + env(safe-area-inset-bottom,0px))}
+.guestSheet:focus{outline:0}
+.guestSheet h2{font-size:21px;line-height:1.5;letter-spacing:.14em;margin:0 25px 13px;font-weight:600}
+.guestSheet h2:after{display:block;width:44px;content:"";height:1px;background:#ba935f;margin:12px auto 0}
+.closeSheet{position:absolute;right:8px;top:8px;width:44px;height:44px;font:normal 26px/1 system-ui;color:#7a5040}
+.guestSheet p{margin:6px auto;font-size:15px;line-height:1.6;text-wrap:pretty;white-space:pre-line}
+.guestSheet .explain{color:#76503e;font:14px/1.55 system-ui;margin:12px auto}
+.guestSheet .option{width:100%;min-height:46px;color:inherit;border:1px solid #b991674f;background:#fff9eec7;text-decoration:none;padding:11px 10px;margin-top:9px;border-radius:12px;letter-spacing:.08em;font-size:16px;line-height:1.45;display:flex;align-items:center;justify-content:center}
+.guestSheet .primary{background:#751d33;color:#fff4e1;border-color:transparent}
+.guestSheet .option:active{opacity:.72}
+.guestSheet .ink{font-size:17px;font-weight:600}
+.guestSheet .noteText{font:14px/1.55 system-ui;margin:12px auto 0;white-space:pre-line}
+.guestSheet .noteText:empty{display:none}
+.manualCopy{resize:none;margin-top:10px;overflow-wrap:anywhere}
+.inviteQR{display:block;width:min(170px,44vw,29vh);height:auto;margin:12px auto 4px;border-radius:9px;-webkit-touch-callout:default;image-rendering:pixelated}
+@media(min-width:680px){#guestPanel{align-items:center}.guestSheet{border-radius:22px}}
+
+
 </style></head><body>
 <img src="./wedding.jpg" width="500" height="500" alt="" aria-hidden="true" fetchpriority="low" style="position:fixed;top:0;left:0;opacity:0;pointer-events:none;z-index:-1">
-<div id="entry" role="status"><svg viewBox="0 0 100 100" width="88" height="88" aria-hidden="true"><circle cx="50" cy="50" r="46" stroke="currentColor" fill="none" opacity=".38" stroke-width=".85"/><g transform="translate(12 14.322222222222223) rotate(0) scale(0.2111111111111111)"><g transform="translate(4.81343283582089 16.00373134328356) rotate(0) scale(1.1679104477611941)"><g transform="translate(20 0) skewX(-8)"><path fill="currentColor" d="M167 54C160 25 141 12 113 12C65 12 38 56 38 108C38 154 60 188 103.3 190L103.8 194C48 194 12 160 12 108C12 55 55 8 113 8C140 8 156 13 171 20L170 54Z"/><path fill="currentColor" d="M139.8 181C149 175 155 166 155 155V135C155 111 151 109 106 113V110C144 102 178 106 213 102V105C183 110 178 115 178 133V174C165 178 153 183.5 140.7 187.6Z"/><path fill="currentColor" d="M284 127C274 91 248 67 213 68C190 68 169 80 154.4 99.2L134.5 100.4C155 77 184 64 213 64C246 64 265 71 286 82L287 127Z"/><path fill="currentColor" d="M143.7 116.4C136 132 132 150 132 169C132 218 157 250 203 250C238 250 269 231 288 194C279 236 242 254 201 254C147 254 107 221 107 169C107 150 112 132 121.7 116.8Z"/></g></g></g></svg><p id="message">来信正在送达…</p><button hidden type="button" id="retry">再试一次</button><noscript>请用手机浏览器打开完整链接。</noscript></div>
+<div id="entry" role="status"><svg viewBox="0 0 100 100" width="88" height="88" aria-hidden="true"><circle cx="50" cy="50" r="46" stroke="currentColor" fill="none" opacity=".38" stroke-width=".85"/><g transform="translate(12 14.322222222222223) rotate(0) scale(0.2111111111111111)"><g transform="translate(4.81343283582089 16.00373134328356) rotate(0) scale(1.1679104477611941)"><g transform="translate(20 0) skewX(-8)"><path fill="currentColor" d="M167 54C160 25 141 12 113 12C65 12 38 56 38 108C38 154 60 188 103.3 190L103.8 194C48 194 12 160 12 108C12 55 55 8 113 8C140 8 156 13 171 20L170 54Z"/><path fill="currentColor" d="M139.8 181C149 175 155 166 155 155V135C155 111 151 109 106 113V110C144 102 178 106 213 102V105C183 110 178 115 178 133V174C165 178 153 183.5 140.7 187.6Z"/><path fill="currentColor" d="M284 127C274 91 248 67 213 68C190 68 169 80 154.4 99.2L134.5 100.4C155 77 184 64 213 64C246 64 265 71 286 82L287 127Z"/><path fill="currentColor" d="M143.7 116.4C136 132 132 150 132 169C132 218 157 250 203 250C238 250 269 231 288 194C279 236 242 254 201 254C147 254 107 221 107 169C107 150 112 132 121.7 116.8Z"/></g></g></g></svg><p id="message">来信正在送达…</p><button hidden type="button" id="retry">再试一次</button><form hidden id="recovery" autocomplete="off"><input type="url" inputmode="url" autocorrect="off" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="完整请柬链接" placeholder="粘贴完整请柬链接" required><button type="submit">打开请柬</button></form><noscript>请用手机浏览器打开完整链接。</noscript></div>
 <script>
 (function(){
 'use strict';
-function startInvitation(readPhoto,sound,unseal){
+function startInvitation(readPhoto,sound,unseal,details,ics,guestURL){
 // 轻触火漆、上下翻页及键盘操作
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
 const book=$('#book'),pages=all('section'),keys=all('nav button'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
@@ -204,8 +227,25 @@ let current=0,step=0,shot=0,sx=0,sy=0,start=null,swipe=-1000,partyTimer,lastChan
 const fullImages=all('[data-full]');
 const pagesOfArt=Array.from({length:5},(_,n)=>fullImages.filter(img=>+img.dataset.step===n));
 const [cover,letter,album,flowers,feast]=pagesOfArt;
-const albumPhotos=photos.map(frame=>frame.querySelector('image'));
-const captions=album.filter(img=>!img.closest('.print'));
+const albumPhotos=photos.map(frame=>frame.querySelector('.filmPhoto image'));
+const captions=album.filter(img=>img.classList.contains('handwriting'));
+const ink=all('.print .handwriting');
+function showNote(el){
+ const row=el.closest('.print');
+ row.querySelector('.captionFallback').setAttribute('visibility','hidden');
+ el.setAttribute('visibility','visible');
+}
+function applyNoteSheet(url){
+ // Reuse one decoded sheet. Each SVG image owns its own load event, including offscreen rows.
+ for(const el of ink){
+  if(el===captions[0]){showNote(el);continue}
+  el.onload=()=>{el.onload=null;showNote(el)};
+  el.setAttribute('href',url);
+  el.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',url);
+ }
+}
+
+
 // 拆信前先准备题字与人物，纸纹和速写在后面淡入，不挡住翻页。
 const paper=letter.find(img=>img.dataset.full.includes('lily-paper'));
 const sketch=letter.find(img=>img.closest('.stage'));
@@ -254,7 +294,7 @@ function renderArt(){
  mail.classList.toggle('unsealed',open&&coverReady);
  mail.classList.toggle('sketched',ready(sketch));
  opener.disabled=!coverReady;
- flip.disabled=!showArt(pages[1],currentPrint());
+ flip.disabled=!showArt(pages[1],[albumPhotos[shot]]);
  showArt(bouquet,flowers);
  showArt(pages[3],feast);
  const hint=$('.shotHint');
@@ -282,11 +322,12 @@ function loadImage(img,urgent){
   inFlight--;
   if(ok){
    img.dataset.state='ready';
+   if(img===captions[0])applyNoteSheet(url);
    if(img===paper)document.documentElement.style.setProperty('--sheet','url("'+url+'")');
   }else{
    if(controller)controller.abort();
    if(url)URL.revokeObjectURL(url);
-   if(svg)img.removeAttributeNS('http://www.w3.org/1999/xlink','href');
+   if(svg){img.removeAttributeNS('http://www.w3.org/1999/xlink','href');img.removeAttribute('href')}
    else img.removeAttribute('src');
    const tries=Number(img.dataset.tries||0)+1;
    img.dataset.tries=tries;
@@ -313,7 +354,7 @@ function loadImage(img,urgent){
  readPhoto(ref,urgent,controller&&controller.signal).then(bytes=>{
   if(finished)return;
   url=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
-  if(svg)img.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',url);
+  if(svg){if(img===captions[0])img.setAttribute('href',url);img.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',url)}
   else img.src=url;
  }).catch(()=>finish(false));
 }
@@ -353,7 +394,7 @@ function sync(){
  pages.forEach((p,j)=>p.classList.toggle('active',j===activeIndex));
  keys.forEach((k,j)=>k.setAttribute('aria-current',String(j===n)));
  $('#info').textContent=n===1?$('h1').textContent+'我们结婚啦！':pages[activeIndex].getAttribute('aria-label');
- if(current!==4){$('.fallback').hidden=true;$('.toast').textContent=''}
+ if(current!==4)hidePanel()
  if(current!==3){clearTimeout(partyTimer);bouquet.classList.remove('blessed');$('.confetti').replaceChildren();$('.note').classList.remove('on')}
 }
 book.addEventListener('scroll',sync,{passive:true});
@@ -502,14 +543,14 @@ if($('#bgm')&&$('#music')){
 
 }
 addEventListener('keydown',e=>{
- if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(!panel.hidden||e.ctrlKey||e.metaKey||e.altKey)return;
  const idx={ArrowDown:step+1,ArrowUp:step-1,PageDown:step+1,PageUp:step-1,Home:0,End:4}[e.key];
  if(idx!==undefined){e.preventDefault();move(idx)}
  if(current===2&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();nextShot(e.key==='ArrowLeft'?-1:1)}
 });
 let locked=false;
 addEventListener('wheel',e=>{
- if(book.contains(e.target)||e.ctrlKey||Math.abs(e.deltaY)<3)return;
+ if(!panel.hidden||book.contains(e.target)||e.ctrlKey||Math.abs(e.deltaY)<3)return;
  if(!locked){locked=true;move(step+Math.sign(e.deltaY));setTimeout(()=>locked=false,540)}
 },{passive:true});
 book.addEventListener('pointerdown',e=>{start=e.pointerType==='mouse'?e.clientY:null});
@@ -550,30 +591,153 @@ flip.onclick=()=>nextShot(1);
 flip.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
 flip.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>32&&Math.abs(dx)>Math.abs(dy)*1.3){swipe=performance.now();nextShot(dx<0?1:-1)}},{passive:true});
 
-// 喜宴地点、剪贴板和日历
-let timer;
-function showToast(message,delay=2600){
- clearTimeout(timer);$('.toast').textContent=message;
- timer=setTimeout(()=>$('.toast').textContent='',delay);
+// 喜宴操作，只在已解锁的页面内使用日程、地址和完整邀请链接。
+const panel=document.createElement('div');
+panel.id='guestPanel';panel.hidden=true;
+panel.innerHTML='<div class="guestSheet" role="dialog" aria-modal="true" aria-labelledby="guestTitle" tabindex="-1"><button type="button" class="closeSheet" aria-label="关闭">×</button><h2 id="guestTitle"></h2><div class="sheetBody"></div><div class="noteText" role="status"></div></div>';
+document.body.appendChild(panel);
+const sheet=panel.firstElementChild,body=panel.querySelector('.sheetBody'),notice=panel.querySelector('.noteText');
+const inWechat=/MicroMessenger/i.test(navigator.userAgent);
+const destination=details.venue+'\n'+details.address;
+const summary=details.names+'的婚礼\n'+details.date+'\n'+destination;
+let previousFocus,turn=0;
+function hidePanel(){
+ if(panel.hidden)return;
+ ++turn;panel.hidden=true;book.removeAttribute('inert');
+ body.replaceChildren();notice.textContent='';
+ if(previousFocus&&current===4)previousFocus.focus({preventScroll:true});
 }
-$('.fallback button').onclick=()=>{$('.fallback').hidden=true};
-$('.copy').onclick=async()=>{
- const addr=$('.fallback p').textContent;
- let ok=false;
- try{
-   if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(addr);ok=true}
- }catch{}
- if(!ok){
-   const t=document.createElement('textarea');
-   t.readOnly=true;t.value=addr;t.style.cssText='position:fixed;top:5px;left:0;opacity:.01;font-size:16px';
-   document.body.append(t);t.focus({preventScroll:true});t.select();t.setSelectionRange(0,t.value.length);
-   try{ok=document.execCommand('copy')}catch{}t.remove();
- }
- if(ok)showToast('地点已复制');else $('.fallback').hidden=false;
-};
-$('.save').addEventListener('click',()=>{
- showToast(/MicroMessenger/i.test(navigator.userAgent)?'如未开始下载，请点右上角，选择在浏览器中打开后保存日历。':'打开下载的日历文件，即可添加婚期。',4500);
+function showPanel(title){
+ previousFocus=document.activeElement;turn++;
+ body.replaceChildren();notice.textContent='';
+ panel.querySelector('h2').textContent=title;
+ panel.hidden=false;book.setAttribute('inert','');
+ sheet.scrollTop=0;sheet.focus({preventScroll:true});
+}
+panel.querySelector('.closeSheet').onclick=hidePanel;
+panel.onclick=e=>{if(e.target===panel)hidePanel()};
+panel.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){e.preventDefault();hidePanel()}
+ if(e.key!=='Tab')return;
+ const els=[...sheet.querySelectorAll('button,a[href],textarea')],last=els[els.length-1];
+ if(e.shiftKey&&(document.activeElement===els[0]||document.activeElement===sheet)){e.preventDefault();last.focus()}
+ else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();els[0].focus()}
 });
+function add(tag,label,cls){
+ const node=document.createElement(tag);node.textContent=label;node.className=cls||'';body.append(node);return node;
+}
+function button(label,fn,primary=false){
+ const el=add('button',label,'option'+(primary?' primary':''));
+ el.type='button';el.onclick=fn;return el;
+}
+function link(label,href,primary=false){
+ const el=add('a',label,'option'+(primary?' primary':''));
+ el.href=href;el.rel='noopener noreferrer';el.referrerPolicy='no-referrer';return el;
+}
+async function copyValue(value,ok){
+ const id=turn;
+ const old=body.querySelector('textarea');if(old)old.remove();
+ try{
+  await navigator.clipboard.writeText(value);
+  if(id===turn)notice.textContent=ok;return;
+ }catch{}
+ if(id!==turn)return;
+ const field=add('textarea','','manualCopy');field.rows=3;field.readOnly=true;field.value=value;
+ field.setAttribute('aria-label','长按复制');field.focus({preventScroll:true});field.select();field.setSelectionRange(0,value.length);
+ try{if(document.execCommand('copy')){field.remove();notice.textContent=ok;return}}catch{}
+ notice.textContent='请长按上方文字，选择「全选」再复制。';
+ field.scrollIntoView({block:'nearest'});
+}
+async function send(payload,error){
+ const id=turn;
+ try{await navigator.share(payload)}
+ catch(e){if(id===turn&&e.name!=='AbortError')notice.textContent=error}
+}
+let qrTask;
+function guestQR(){
+ if(!qrTask)qrTask=new Promise((resolve,reject)=>{
+  const script=document.createElement('script');
+  script.src='./qr-3259df3843f6.js';script.integrity='sha384-5x9nrauHZgWL6oSyu+/6CG1ChJPDXujf894RO/xYA7JHP0U5yOkKep/Yz1d+0iWP';script.crossOrigin='anonymous';
+  script.onload=()=>resolve(window.InviteQR);
+  script.onerror=()=>{qrTask=null;reject(Error('QR unavailable'))};
+  document.head.appendChild(script);
+ });
+ return qrTask;
+}
+async function shareInvitation(){
+ showPanel('分享请柬');
+ const id=turn;
+ add('p','请把完整链接或二维码发给亲友。');
+ const qr=add('div','','qrBox');
+ button('复制完整链接',()=>copyValue(guestURL,'完整链接已复制，可粘贴到微信聊天。'),true);
+ if(typeof navigator.share==='function'){
+  button('系统分享',()=>send({title:document.title,url:guestURL},'系统分享不可用，请复制完整链接。'));
+ }
+ add('p',inWechat?'微信转发卡片有时会丢失链接末尾。建议直接粘贴完整链接，或长按二维码分享。':'仅分享给受邀的亲友。长按二维码可保存图片。','explain');
+ try{
+  const QR=await guestQR();if(id!==turn)return;
+  const code=new QR(-1,0);code.addData(guestURL);code.make();
+  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),n=code.getModuleCount(),scale=12;
+  canvas.width=canvas.height=(n+8)*scale;
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle='#521124';
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(code.isDark(r,c))ctx.fillRect((c+4)*scale,(r+4)*scale,scale,scale);
+  const img=new Image();img.alt='亲友扫码打开这封请柬';img.className='inviteQR';img.src=canvas.toDataURL('image/png');
+  qr.append(img);
+ }catch{if(id===turn)qr.textContent='二维码暂时无法加载，请复制完整链接。'}
+}
+$('.share').onclick=shareInvitation;
+
+const calendar=new Blob([ics],{type:'text/calendar;charset=utf-8'});
+const calendarURL=URL.createObjectURL(calendar);
+const icsName='婚礼请柬.ics';
+function saveDate(){
+ showPanel('保存日历');
+ add('p',details.date,'ink');
+ add('p',details.venue);
+ let payload=null;
+ try{
+  const files=[new File([calendar],icsName,{type:'text/calendar'})];
+  if(typeof navigator.share==='function'&&navigator.canShare({files}))payload={files};
+ }catch{}
+ if(payload)button('用系统打开日历文件',()=>send(payload,'系统没有接收日历文件，请尝试下载后打开。'),true);
+ const download=link('下载日历文件 (.ics)',calendarURL,!payload);
+ download.download=icsName;
+ download.onclick=()=>{notice.textContent='打开 .ics 文件，在日历中确认添加。'};
+ if(inWechat){
+  add('p','若微信没有弹出日历，请点右上角「···」在浏览器打开，再下载日历文件。也可以复制下方日程，手动添加。','explain');
+ }else{
+  add('p','打开 .ics 文件，在日历中确认添加。若未直接打开，请在下载列表中找到它。','explain');
+ }
+ button('复制婚礼日程',()=>copyValue(summary,'婚礼时间和地点已复制。'));
+}
+$('.save').onclick=saveDate;
+
+function routes(){
+ showPanel('地图导航');
+ add('p',details.venue,'ink');add('p',details.address);
+ const lat=details.point.latitude,lng=details.point.longitude,poi=encodeURIComponent(details.venue);
+ link('高德地图','https://uri.amap.com/navigation?to='+lng+','+lat+','+poi+'&mode=car&policy=1&src=invitation&coordinate=gaode&callnative=1',true);
+ link('腾讯地图','https://apis.map.qq.com/uri/v1/routeplan?type=drive&to='+poi+'&tocoord='+lat+','+lng+'&referer=invitation');
+ link('百度地图','https://api.map.baidu.com/direction?origin='+encodeURIComponent('我的位置')+'&destination='+encodeURIComponent('latlng:'+lat+','+lng+'|name:'+details.venue)+'&mode=driving&coord_type=gcj02&output=html&src=invitation');
+ if(/iPhone|iPod|iPad|Macintosh/.test(navigator.userAgent))link('苹果地图','https://maps.apple.com/?daddr='+lat+','+lng+'&dirflg=d');
+ button('复制详细地址',()=>copyValue(destination,'详细地址已复制。'));
+ if(inWechat)add('p','若微信没有打开地图应用，可复制地址后在常用地图中搜索。','explain');
+}
+for(const el of [$('.venue'),$('.map')]){
+ let timer,held=false,x=0,y=0;
+ const cancel=()=>clearTimeout(timer);
+ el.addEventListener('pointerdown',e=>{
+  cancel();held=false;if(!e.isPrimary||e.button!==0)return;
+  x=e.clientX;y=e.clientY;
+  timer=setTimeout(()=>{held=true;routes();copyValue(destination,'详细地址已复制。')},570);
+ });
+ el.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-x,e.clientY-y)>10)cancel()});
+ for(const name of ['pointerup','pointercancel','pointerleave'])el.addEventListener(name,cancel);
+ el.oncontextmenu=e=>e.preventDefault();
+ el.onclick=e=>{if(!held||!e.detail)routes();held=false};
+}
+
 
 // 接花祝福及紫白花瓣
 $('.catch').onclick=()=>{
@@ -600,12 +764,39 @@ const entry=document.getElementById('entry'),message=document.getElementById('me
 const fail=text=>{message.textContent=text;retry.hidden=false};
 retry.onclick=()=>location.reload();
 window.addEventListener('hashchange',()=>location.reload());
+const canonical=new URL('./',location.href);
+function inviteCode(hash){
+ const m=/^#([0-9a-f]{32})(?:$|[?&])/i.exec(hash);
+ return m&&m[1];
+}
+function recover(text){
+ message.textContent=text;
+ const form=document.getElementById('recovery'),field=form.querySelector('input');
+ form.hidden=false;
+ form.onsubmit=e=>{
+  e.preventDefault();
+  let url;
+  try{url=new URL(field.value.trim())}catch{}
+  const token=url&&inviteCode(url.hash);
+  if(!token||url.origin!==canonical.origin||![canonical.pathname,canonical.pathname+'index.html',canonical.pathname.slice(0,-1)].includes(url.pathname)){
+   message.textContent='请粘贴这封请柬的完整网址，保留 # 及后面的内容。';
+   field.focus();return;
+  }
+  // Never navigate to an input URL or send the fragment to a server.
+  const target=canonical.href+'#'+token;
+  if(location.href===target)location.reload();
+  else location.replace(target);
+ };
+}
 async function openLetter(){
- const match=/^#([0-9a-f]{32})(?:$|[?&])/i.exec(location.hash);
- const code=match?match[1]:history.state?.invitation;
- if(!code||!/^[a-f0-9]{32}$/i.test(code)){message.textContent='请打开收到的完整邀请链接。';return}
+ const code=inviteCode(location.hash)||(!location.hash&&history.state?.invitation);
+ if(!code||!/^[a-f0-9]{32}$/i.test(code)){
+  recover('这张卡片缺少邀请信息。请向分享人索取完整链接，或扫描请柬二维码。');return
+ }
+
+
  if(!window.crypto||!crypto.subtle){fail('请复制完整链接，到手机浏览器中打开。');return}
- try{history.replaceState({invitation:code},'',location.pathname+location.search)}catch{}
+
  const keyBytes=new Uint8Array(code.match(/../g).map(v=>parseInt(v,16)));
  const key=await crypto.subtle.importKey('raw',keyBytes,'AES-GCM',false,['decrypt']);
  const decode=new TextDecoder(),encode=new TextEncoder();
@@ -624,7 +815,7 @@ async function openLetter(){
   const timeout=setTimeout(()=>{if(controller)controller.abort()},30000);
   let raw;
   try{
-   raw=await unlock(gzip?'/hd/76a972d917abddb8420a373a92f94861.bin':'/hd/66086b443dbc4b9ce5668f88faeb63d7.bin',gzip?'cover.gz':'cover',true,controller&&controller.signal);
+   raw=await unlock(gzip?'/hd/78c6104cb5333aa1ef8699b82725c0a9.bin':'/hd/2d00091cebd822688c7081c49c280178.bin',gzip?'cover.gz':'cover',true,controller&&controller.signal);
   }finally{clearTimeout(timeout)}
   const header=new DataView(raw.buffer);
   const p=8+header.getUint32(0),q=p+header.getUint32(4);
@@ -639,12 +830,15 @@ async function openLetter(){
  for(let n=0;n<2;n++){
   try{unlocked=await loadCover();break}
   catch(e){
-   if(e.name==='OperationError'){fail('链接未能解锁，请复制收到的完整链接重试。');return}
+   if(e.name==='OperationError'){recover('链接未能解锁，请粘贴收到的完整链接。');return}
    if(n===1)throw e;
    await new Promise(resolve=>setTimeout(resolve,750));
   }
  }
  const {pack,pictures}=unlocked;
+ const guestURL=canonical.href+"#"+code;
+ // Keep the verified fragment for WebView forwarding, including old history entries.
+ if(location.href!==guestURL){try{history.replaceState(null,'',guestURL)}catch{}}
  const readPhoto=async(ref,urgent,signal)=>{
   const source=pack.photos[ref];
   if(typeof source==='number')return pictures[source];
@@ -653,10 +847,10 @@ async function openLetter(){
  };
  const tpl=document.createElement('template');
  tpl.innerHTML=pack.body;
- tpl.content.querySelector('.save').href=URL.createObjectURL(new Blob([pack.ics],{type:'text/calendar;charset=utf-8'}));
+
  document.title=pack.title;
  document.body.insertBefore(tpl.content,entry);
- startInvitation(readPhoto,pack.sound,unseal);
+ startInvitation(readPhoto,pack.sound,unseal,pack.details,pack.ics,guestURL);
  entry.remove();
 }
 openLetter().catch(()=>fail('来信未加载完成，请检查网络后重试。'));
