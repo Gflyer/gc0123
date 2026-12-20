@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#650e21">
+<meta name="format-detection" content="telephone=no">
+<title>见喜来信 · 婚礼邀请函</title>
+<meta name="description" content="想和你一起拍张合照，喝杯喜酒。点开这封信，赴我们的婚礼之约。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="见喜来信">
+<meta property="og:title" content="嘿，我们要结婚啦！｜婚礼邀请函">
+<meta property="og:description" content="想和你一起拍张合照，喝杯喜酒。点开这封信，赴我们的婚礼之约。">
+<meta property="og:image" content="https://gflyer.github.io/gc0123/wedding.jpg">
+<meta property="og:image:secure_url" content="https://gflyer.github.io/gc0123/wedding.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="500">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="牵手挥手的手绘新人">
+<meta itemprop="name" content="嘿，我们要结婚啦！｜婚礼邀请函">
+<meta itemprop="description" content="想和你一起拍张合照，喝杯喜酒。点开这封信，赴我们的婚礼之约。">
+<meta itemprop="image" content="https://gflyer.github.io/gc0123/wedding.jpg">
+<link rel="image_src" href="./wedding.jpg">
+<link rel="icon" type="image/png" sizes="180x180" href="./icon.png">
+<link rel="apple-touch-icon" href="./icon.png">
+<style>
+*{box-sizing:border-box}
+:root{--wine:#691b2c;
+  --paper:#f3e1c4;
+  --height:100vh;
+  --height:100dvh;
+  --th:calc(var(--height) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+  --size:min(100vw,calc(var(--th) / 2));
+  --sheet:none}
+html,body{margin:0;background:#e6dcd0;font-family:"Songti SC",STSong,serif;color:var(--wine);height:100%;overflow:hidden}
+body{display:grid;place-items:center;height:var(--height);-webkit-font-smoothing:antialiased}
+button,a{color:inherit;font:inherit;border:0;background:transparent;cursor:pointer;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible{outline:2px dashed #ae693b;outline-offset:-3px}
+#book{position:relative;width:100%;height:var(--height);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;box-shadow:0 10px 44px #4d231c24;outline:none}
+#book::-webkit-scrollbar{display:none}
+section{height:100%;width:100%;scroll-snap-align:start;scroll-snap-stop:always;isolation:isolate;overflow:hidden;display:grid;place-items:center;position:relative;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);background:var(--paper);user-select:none;-webkit-user-select:none}
+section:nth-child(2),.feast{background:var(--sheet) center / 100% 100% no-repeat #fff3de}
+
+section:nth-child(2){background-color:#581125;background-blend-mode:multiply}
+.bouquet{background:#211824;padding:0}
+.bouquet .frame{width:100%;height:100%;position:absolute;inset:0;overflow:hidden}
+.bouquet .dusk,.bouquet .shade{position:absolute;inset:0;width:100%;height:100%}
+.bouquet .dusk{object-fit:cover;object-position:66% 21%}
+.bouquet .shade{background:linear-gradient(to bottom,rgba(33,9,16,.38),rgba(33,9,16,0) 19%,rgba(33,9,16,0) 53%,rgba(33,9,16,.56) 80%,rgba(33,9,16,.92));pointer-events:none}
+.bouquet .frame svg{position:absolute;height:auto;display:block;pointer-events:none}
+.bouquet .mark{top:max(4.7%,calc(env(safe-area-inset-top,0px) + 12px));left:6.65%;width:min(13%,calc(var(--height) * .07))}
+.bouquet .bloomTip{top:16%;width:46%;left:14.5%;transform:translateY(-48%);transition:opacity .45s;filter:drop-shadow(0 1px 3px #21091280)}
+.bouquet .closing{bottom:calc(14.6% + env(safe-area-inset-bottom,0px));left:10%;width:min(59.4%,calc(var(--height) * .33));filter:drop-shadow(0 1px 5px #21091240)}
+.bouquet .goFeast{bottom:calc(5% + env(safe-area-inset-bottom,0px));left:10%;width:min(43.33%,calc(var(--height) * .25))}
+.bouquet.blessed .bloomTip{opacity:0}
+.bouquet .note{text-shadow:0 1px 3px #290818f0,0 0 11px #321124dd;left:34%;top:16%;font-size:clamp(14px,4vw,18px);letter-spacing:.06em;transform:translate(-50%,-50%)}
+@media(max-width:679px) and (min-aspect-ratio:3/4){#book{width:min(100vw,calc(var(--height) * .715))}
+.bouquet .note{font-size:min(3.6vw,2.5vh)}}
+.frame{width:var(--size);height:calc(2 * var(--size));position:relative}
+.frame>svg,.frame>img{display:block;width:100%;height:100%;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.tap{position:absolute;display:block;inset:0;width:100%;height:100%}
+
+.mail{height:200%;width:100%;display:block;position:relative;padding:0;overflow:visible;scroll-snap-align:none;background:#5e0b20}
+.mail .station{height:50%;width:100%;display:grid;place-items:center;position:sticky;top:0;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);overflow:hidden}
+.stop{position:absolute;inset:0 0 auto;height:50%;pointer-events:none;scroll-snap-align:start;scroll-snap-stop:always}
+.stop+ .stop{top:50%}
+.station::before{content:'';position:absolute;inset:-20px;filter:blur(15px);background:var(--edge) center / cover no-repeat}
+.station .frame{isolation:isolate}
+.station .frame>svg{overflow:visible}
+.mail .frame:before{content:'';position:absolute;inset:-25% -60%;background:radial-gradient(ellipse at 54% 43%,#92223a,#600c20 48%,#470615 78%);z-index:-1}
+.frame>svg{overflow:visible}
+
+.openedLetter,.closedLetter,.envSeal,.bigNews,.namesInk,.signature,.tiny-heart,.lens,.print,.people,.stage,.headline,.coverPic,.signedNames{transform-box:fill-box;transform-origin:center}
+.openedLetter{opacity:0;visibility:hidden;transform:translateY(12%) scale(.69);transition:opacity .23s,transform .55s,visibility .55s}
+.closedLetter{transition:opacity .25s}
+.unsealed .closedLetter{opacity:0;transition:opacity .25s .09s}
+.unsealed .openedLetter{opacity:1;visibility:visible;transform:none;transition:opacity .36s .12s,transform .8s .08s cubic-bezier(.19,.72,.17,1.05)}
+.mail.active.has-art:not(.unsealed) .headline{animation:inkAppear .74s .02s backwards}
+.mail.active.has-art:not(.unsealed) .coverPic{animation:inkAppear .84s .14s backwards}
+.mail.active.has-art:not(.unsealed) .signedNames{animation:inkAppear .74s .24s backwards}
+.nudge{animation:breathe 2.6s ease-in-out infinite}
+.mail.active.has-art:not(.unsealed) .envSeal{animation:glowSeal 2.6s ease-in-out 2}
+@keyframes glowSeal{0%,100%{opacity:.86}50%{opacity:1;filter:drop-shadow(0 0 3px #ffc992c0)}}
+@keyframes breathe{50%{opacity:.69}}
+@keyframes inkAppear{from{opacity:0;transform:translateY(5px)}
+to{opacity:1;transform:none}}
+.unsealed .namesInk{animation:inkAppear .48s .24s backwards}
+.unsealed .bigNews{animation:writeInk .84s .42s ease-in-out backwards}
+@keyframes writeInk{from{clip-path:inset(0 100% 0 0);opacity:0}
+to{clip-path:inset(0);opacity:1}}
+.unsealed.sketched .stage{animation:raiseStage 1.07s .26s cubic-bezier(.22,.7,.24,1) backwards}
+@keyframes raiseStage{0%{opacity:0;transform:translateY(9%)}50%{opacity:1}100%{opacity:1;transform:none}}
+.unsealed.has-art .people{animation:appear .80s 1.02s cubic-bezier(.23,.7,.25,1) backwards}
+@keyframes appear{from{transform:translateY(27%);opacity:0}
+to{opacity:1;transform:none}}
+.unsealed.has-art .tiny-heart{animation:pop .42s 1.59s ease-out backwards}
+@keyframes pop{0%{transform:scale(.82);opacity:0}70%{transform:scale(1.04);opacity:1}100%{opacity:1;transform:none}}
+.unsealed .signature{animation:inkAppear .72s 1.32s backwards}
+.print{opacity:0}
+.print.show{opacity:1}
+.print.depart{animation:depart .41s both}
+@keyframes depart{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(-80%,-2%) rotate(-15deg);opacity:0}}
+.print.show.arrive{animation:focusin .36s ease-out}
+@keyframes focusin{from{opacity:.55;transform:scale(.96)}
+to{opacity:1;transform:none}}
+#flip{height:71%;top:27%;touch-action:pan-y pinch-zoom}
+.glint{position:absolute;pointer-events:none;top:21.5%;bottom:18%;left:0;right:0;background:radial-gradient(ellipse,#fff9ed 0%,#fff9edaa 56%,transparent 75%);opacity:0}
+.glint.snap{animation:flash .3s backwards}
+@keyframes flash{0%,100%{opacity:0}24%{opacity:.9}}
+.save,.map,.copy{width:30%;height:10.5%;top:83%;touch-action:pan-y pinch-zoom}
+.feast.active .circleDate path{animation:drawCircle .74s .25s ease-out backwards}
+@keyframes drawCircle{0%{stroke-dasharray:0 280}100%{stroke-dasharray:280 280}}
+.save{left:4.4%}
+.map{left:35%}
+.copy{left:65.6%}
+.toast{position:absolute;bottom:15.5%;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;background:#70182a;color:#fff6e7;padding:.6em .95em;border-radius:.3em;text-align:center;font:15px/1.5 system-ui;z-index:10;pointer-events:none}
+.toast:empty{display:none}
+.fallback{position:absolute;bottom:12%;width:90%;left:5%;text-align:center;background:#fff6e6;color:#771d2d;padding:18px;box-shadow:0 3px 16px #39121926;font-size:16px;line-height:1.6;z-index:12}
+.fallback p{user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;margin:10px 0}
+.fallback button{padding:8px 12px;text-decoration:underline}
+.catch{top:7%;left:9%;width:84%;height:30%}
+.tap.back{top:93.5%;left:25%;width:50%;height:6.5%}
+.tap.toFeast{top:auto;bottom:env(safe-area-inset-bottom,0px);left:4%;width:92%;height:14%}
+.confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.confetti i{position:absolute;top:20%;left:68%;width:3.4%;height:2.85%;border-radius:87% 16% 83% 19%/51% 10% 80% 48%;box-shadow:inset 1px 1px 2px #eee6ff8a;will-change:transform}
+.note{pointer-events:none;position:absolute;left:55%;top:9%;white-space:nowrap;transform:translate(-50%,-50%);font-size:clamp(13px,4vw,18px);letter-spacing:.09em;color:#fff8e5;text-shadow:0 1px 6px #301514;opacity:0;transition:opacity .5s}
+.note.on{opacity:1}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+/* 播放器独立于翻页区域，音符的触控范围为 44px。 */
+.sound{position:fixed;z-index:15;right:calc(9px + env(safe-area-inset-right,0px));top:calc(8px + env(safe-area-inset-top,0px))}
+#music{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
+#music:focus-visible{outline:2px solid #d8a76e;outline-offset:1px}
+#music svg{display:block;border-radius:50%;box-shadow:0 2px 6px #3b0b1840}
+#music.playing svg{animation:musicTurn 12s linear infinite}
+#music.playing .slash{display:none}
+@keyframes musicTurn{to{transform:rotate(1turn)}}
+#musicHint{position:absolute;right:48px;top:50%;transform:translateY(-50%);width:max-content;max-width:calc(100vw - 80px);padding:7px 12px;border-radius:18px;background:#fff8e9;color:var(--wine);box-shadow:0 2px 10px #3b0b1826;font:14px/1.4 system-ui;pointer-events:none}
+#musicHint:empty{display:none}
+/* 较短的屏幕给音符留出纸边，保留整张合照。 */
+@media(max-aspect-ratio:3/4) and (min-aspect-ratio:47/100), (max-aspect-ratio:3/4) and (max-width:350px){
+ .sound{top:calc(3px + env(safe-area-inset-top,0px));right:calc(5px + env(safe-area-inset-right,0px))}
+ #music svg{width:30px;height:30px}
+ .venuePhoto{transform-box:view-box;transform-origin:240px 296px;transform:translateY(13px) scale(.9)}
+}
+@media(max-width:679px) and (min-aspect-ratio:3/4){
+ .sound{right:max(5px,calc(50% - var(--height) * .3575 + 5px))}
+}
+nav{display:none}
+@media(min-aspect-ratio:3/4) and (min-width:680px){
+:root{--h: min(calc(var(--height) - 44px),1080px);
+  --size:calc(var(--h) / 2)}
+#book{width:var(--size);height:var(--h)}
+section,.mail .station{padding:0}
+.sound{left:calc(50% + var(--size) / 2 + clamp(14px,4vw,60px));right:auto;top:calc((var(--height) - var(--h)) / 2 + 6px)}
+nav{display:flex;position:fixed;left:calc(50% + var(--size) / 2 + clamp(14px,4vw,60px));top:50%;transform:translateY(-50%);flex-direction:column;align-items:flex-start;gap:6px}
+nav button{min-width:80px;min-height:40px;display:flex;align-items:center;gap:12px;font-size:14px;color:#754c43;letter-spacing:.16em;opacity:.72}
+nav button:before{content:'';display:block;width:14px;height:1px;background:currentColor;transition:width .35s}
+nav button[aria-current=true],nav button:hover{color:var(--wine);opacity:1}
+nav button[aria-current=true]:before{width:30px}
+}
+/* 高清图在原节点解码完毕前，只显示纸张和 GC 花押。 */
+.waiting,.shotHint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;text-align:center;color:#f4d3a1;pointer-events:none}
+.waiting svg{display:block;margin:auto;animation:breathe 1.8s ease-in-out infinite}
+.waiting::after{content:'';display:block;margin:16px auto 0;width:4px;height:4px;border-radius:50%;background:currentColor;box-shadow:-13px 0 0 currentColor,13px 0 0 currentColor;opacity:.74}
+.waiting.retry::after{display:none}
+.waiting button,.shotHint button{pointer-events:auto;white-space:nowrap;color:inherit;font-size:15px;letter-spacing:.12em;padding:12px 16px;text-decoration:underline;text-underline-offset:4px}
+.has-art .waiting{display:none}
+.album .waiting{color:var(--wine);transform:translate(-50%,-50%) rotate(-6deg)}
+.feast .waiting{top:17%;color:var(--wine)}
+.album.waitingForShot .tapTip{visibility:hidden}
+.shotHint{top:94.7%;color:#fff4de;white-space:nowrap}
+.shotHint span{display:block;padding:8px 16px;font-size:13px;letter-spacing:.1em}
+.shotHint.retry span{display:none}
+.openedLetter image:not([data-state="ready"]),.unsealed:not(.has-art) .people,.unsealed:not(.has-art) .tiny-heart{visibility:hidden}
+.mail.unsealed .waiting{top:54%;color:var(--wine)}
+.mail.unsealed .waiting:not(.retry){animation:revealArt .32s .8s backwards}
+.mail:not(.has-art):not(.unsealed) .frame>svg,.album:not(.has-art) .print.show{visibility:hidden}
+.mail.has-art:not(.unsealed) .frame>svg,.album.has-art .print.show:not(.arrive){animation:revealArt .26s ease-out}
+.bouquet .dusk,.feast .venuePhoto image{opacity:0;transition:opacity .42s ease-out}
+.has-art .dusk,.has-art .venuePhoto image{opacity:1}
+@keyframes revealArt{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#entry{position:fixed;inset:0;background:radial-gradient(ellipse at 54% 43%,#92223a,#600c20 62%,#470615);display:grid;place-content:center;justify-items:center;text-align:center;color:#f4d3a1;gap:15px}
+#entry svg{animation:breathe 1.8s infinite ease-in-out}#message{font-size:16px;letter-spacing:.08em;line-height:1.8;max-width:18em;margin:0 18px}#retry{padding:10px 22px;border:1px solid;border-radius:28px;font-size:16px}
+</style></head><body>
+<img src="./wedding.jpg" width="500" height="500" alt="" aria-hidden="true" fetchpriority="low" style="position:fixed;top:0;left:0;opacity:0;pointer-events:none;z-index:-1">
+<div id="entry" role="status"><svg viewBox="0 0 100 100" width="88" height="88" aria-hidden="true"><circle cx="50" cy="50" r="46" stroke="currentColor" fill="none" opacity=".38" stroke-width=".85"/><g transform="translate(12 14.322222222222223) rotate(0) scale(0.2111111111111111)"><g transform="translate(4.81343283582089 16.00373134328356) rotate(0) scale(1.1679104477611941)"><g transform="translate(20 0) skewX(-8)"><path fill="currentColor" d="M167 54C160 25 141 12 113 12C65 12 38 56 38 108C38 154 60 188 103.3 190L103.8 194C48 194 12 160 12 108C12 55 55 8 113 8C140 8 156 13 171 20L170 54Z"/><path fill="currentColor" d="M139.8 181C149 175 155 166 155 155V135C155 111 151 109 106 113V110C144 102 178 106 213 102V105C183 110 178 115 178 133V174C165 178 153 183.5 140.7 187.6Z"/><path fill="currentColor" d="M284 127C274 91 248 67 213 68C190 68 169 80 154.4 99.2L134.5 100.4C155 77 184 64 213 64C246 64 265 71 286 82L287 127Z"/><path fill="currentColor" d="M143.7 116.4C136 132 132 150 132 169C132 218 157 250 203 250C238 250 269 231 288 194C279 236 242 254 201 254C147 254 107 221 107 169C107 150 112 132 121.7 116.8Z"/></g></g></g></svg><p id="message">来信正在送达…</p><button hidden type="button" id="retry">再试一次</button><noscript>请用手机浏览器打开完整链接。</noscript></div>
+<script>
+(function(){
+'use strict';
+function startInvitation(readPhoto,sound,unseal){
+// 轻触火漆、上下翻页及键盘操作
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+const book=$('#book'),pages=all('section'),keys=all('nav button'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const photos=all('.print'),flip=$('#flip'),mail=$('.mail'),opener=$('.open');
+document.querySelectorAll('.frame>svg').forEach(e=>e.setAttribute('aria-hidden','true'));
+const bouquet=$('.bouquet');
+let current=0,step=0,shot=0,sx=0,sy=0,start=null,swipe=-1000,partyTimer,lastChange=-1000;
+// 直接在实际 SVG image / img 上加载和解码。封面两张图与 head 预载共用同一网址。
+const fullImages=all('[data-full]');
+const pagesOfArt=Array.from({length:5},(_,n)=>fullImages.filter(img=>+img.dataset.step===n));
+const [cover,letter,album,flowers,feast]=pagesOfArt;
+const albumPhotos=photos.map(frame=>frame.querySelector('image'));
+const captions=album.filter(img=>!img.closest('.print'));
+// 拆信前先准备题字与人物，纸纹和速写在后面淡入，不挡住翻页。
+const paper=letter.find(img=>img.dataset.full.includes('lily-paper'));
+const sketch=letter.find(img=>img.closest('.stage'));
+const announcement=letter.filter(img=>img!==paper&&img!==sketch);
+const letterOrder=[...announcement,paper,sketch];
+const saveData=!!(navigator.connection&&navigator.connection.saveData);
+const ready=img=>img.dataset.state==='ready';
+const exhausted=img=>img.dataset.state==='failed'&&Number(img.dataset.tries)>=3;
+const currentPrint=()=>[albumPhotos[shot],...captions];
+let inFlight=0,pendingShot=null;
+
+// 按当前页重排，优先满足正在看的照片。慢网不并发下载整本相册。
+function queue(){
+ const next=pendingShot===null?[]:[albumPhotos[pendingShot]];
+ const now=[cover,[...cover,...letterOrder],[...next,...currentPrint()],flowers,feast][step];
+ const later=[];
+ if(step>=2)later.push(paper);
+ if(!saveData){
+  if(step===0&&cover.every(ready))later.push(...letterOrder);
+  if(step===1)later.push(albumPhotos[0],...captions,albumPhotos[1]);
+  if(step===2){
+   later.push(albumPhotos[(shot+1)%photos.length],...flowers);
+   for(let i=2;i<photos.length;i++)later.push(albumPhotos[(shot+i)%photos.length]);
+  }
+  if(step===3)later.push(...feast);
+ }
+ return {now,later};
+}
+
+function showArt(section,required){
+ const done=required.every(ready),failed=required.some(exhausted);
+ section.classList.toggle('has-art',done);
+ const mark=section.querySelector('.waiting');
+ if(mark){
+  mark.classList.toggle('retry',failed);
+  mark.querySelector('button').hidden=!failed;
+  const label=mark.querySelector('.sr'),text=failed?'照片加载失败':'照片加载中';
+  if(label.textContent!==text)label.textContent=text;
+ }
+ return done;
+}
+function renderArt(){
+ const open=step>0;
+ const coverReady=cover.every(ready);
+ showArt(mail,open?[...cover,...announcement]:cover);
+ mail.classList.toggle('unsealed',open&&coverReady);
+ mail.classList.toggle('sketched',ready(sketch));
+ opener.disabled=!coverReady;
+ flip.disabled=!showArt(pages[1],currentPrint());
+ showArt(bouquet,flowers);
+ showArt(pages[3],feast);
+ const hint=$('.shotHint');
+ if(hint){
+  hint.hidden=pendingShot===null;
+  pages[1].classList.toggle('waitingForShot',!hint.hidden);
+  const failed=pendingShot!==null&&exhausted(albumPhotos[pendingShot]);
+  hint.classList.toggle('retry',failed);
+  hint.querySelector('button').hidden=!failed;
+ }
+}
+function loadImage(img,urgent){
+ const ref=img.dataset.full, controller=typeof AbortController==="function"?new AbortController():null;
+ let url;
+ const svg=img.localName==='image';
+ img.dataset.state='loading';
+ inFlight++;
+ let finished=false;
+ const timeout=setTimeout(()=>finish(false),22000);
+ function finish(ok){
+  if(finished)return;
+  finished=true;
+  clearTimeout(timeout);
+  img.onload=img.onerror=null;
+  inFlight--;
+  if(ok){
+   img.dataset.state='ready';
+   if(img===paper)document.documentElement.style.setProperty('--sheet','url("'+url+'")');
+  }else{
+   if(controller)controller.abort();
+   if(url)URL.revokeObjectURL(url);
+   if(svg)img.removeAttributeNS('http://www.w3.org/1999/xlink','href');
+   else img.removeAttribute('src');
+   const tries=Number(img.dataset.tries||0)+1;
+   img.dataset.tries=tries;
+   img.dataset.state='failed';
+   if(tries<3)setTimeout(()=>{
+    if(img.dataset.state==='failed'&&Number(img.dataset.tries)===tries){
+     delete img.dataset.state;
+     stageImages();
+    }
+   },tries*1000);
+  }
+  stageImages();
+  if(ok&&cover.includes(img)&&cover.every(ready))mail.dispatchEvent(new Event('coverready'));
+ }
+ img.onload=async()=>{
+  // 部分 WebView 没有 SVG decode()，此时用 load 事件确认图片可用。
+  if(typeof img.decode==='function'){
+   try{await img.decode()}catch{finish(false);return}
+  }
+  finish(true);
+ };
+ img.onerror=()=>finish(false);
+ img.setAttribute('fetchpriority',urgent?'high':'low');
+ readPhoto(ref,urgent,controller&&controller.signal).then(bytes=>{
+  if(finished)return;
+  url=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
+  if(svg)img.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',url);
+  else img.src=url;
+ }).catch(()=>finish(false));
+}
+function stageImages(){
+ if(step!==2)pendingShot=null;
+ if(pendingShot!==null&&ready(albumPhotos[pendingShot]))commitShot(pendingShot);
+ renderArt();
+ const {now,later}=queue();
+ for(const img of [...now,...later]){
+  if(inFlight>=2)break;
+  if(!img.dataset.state)loadImage(img,now.includes(img));
+ }
+}
+function retryImages(){
+ for(const img of fullImages)if(img.dataset.state==='failed'){
+  delete img.dataset.state;delete img.dataset.tries;
+ }
+ stageImages();
+}
+all('.waiting button,.shotHint button').forEach(btn=>btn.onclick=retryImages);
+window.addEventListener('online',retryImages);
+stageImages();
+
+function move(n,instant=false){
+ if(n<0||n>4)return;
+ book.scrollTo({top:n*book.clientHeight,behavior:instant||reduce.matches?'instant':'smooth'});
+}
+function go(i){move(i)}
+function sync(){
+ const n=Math.max(0,Math.min(4,Math.round(book.scrollTop/book.clientHeight)));
+ if(n===step)return;
+ step=n;
+ current=n;
+ stageImages();
+ opener.setAttribute('aria-label',n===0?'轻触火漆，展开来信':'我们结婚啦！轻触打开相册');
+ const activeIndex=Math.max(0,n-1);
+ pages.forEach((p,j)=>p.classList.toggle('active',j===activeIndex));
+ keys.forEach((k,j)=>k.setAttribute('aria-current',String(j===n)));
+ $('#info').textContent=n===1?$('h1').textContent+'我们结婚啦！':pages[activeIndex].getAttribute('aria-label');
+ if(current!==4){$('.fallback').hidden=true;$('.toast').textContent=''}
+ if(current!==3){clearTimeout(partyTimer);bouquet.classList.remove('blessed');$('.confetti').replaceChildren();$('.note').classList.remove('on')}
+}
+book.addEventListener('scroll',sync,{passive:true});
+function fit(){ move(step,true) }
+fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(book);else addEventListener('resize',fit);
+all('[data-to]').forEach(b=>b.onclick=()=>go(+b.dataset.to));
+// 只在拆信的点击事件中首次尝试播放。翻页、回到封面都不覆盖访客的选择。
+opener.onclick=()=>move(step===0?1:2);
+if($('#bgm')&&$('#music')){
+ const audio=$('#bgm'),music=$('#music'),hint=$('#musicHint');
+ let musicRequested=false,hintTimer,loadingTimer;
+ let want=false,loading=false,readyForSound=false,fullTrack='',intro='',generation=0;
+ function musicHint(message){
+  clearTimeout(hintTimer);
+  hint.textContent=message;
+  if(message)hintTimer=setTimeout(()=>hint.textContent='',3800);
+ }
+ function musicState(playing){
+  music.classList.toggle('playing',playing);
+  music.setAttribute('aria-label',(playing?'暂停':'播放')+'背景音乐《爱，很简单》');
+ }
+ function failed(e){
+  if(!want||e?.name==='AbortError')return;
+  want=false;musicState(false);
+  musicHint(e?.name==='NotAllowedError'?'轻点音符，开启音乐':'音乐未能播放，轻点音符重试');
+ }
+ function play(){
+  if(!want||!readyForSound)return;
+  try{const p=audio.play();if(p)p.catch(failed)}catch(e){failed(e)}
+ }
+ function setSrc(url,loop=true,point=0){
+  audio.loop=loop;audio.src=url;readyForSound=true;
+  if(point>0)audio.currentTime=point;
+  play();
+ }
+ function useWhole(){
+  if(!fullTrack||audio.src===fullTrack)return;
+  const pos=audio.currentTime||0;
+  setSrc(fullTrack,true,pos);
+  if(intro){URL.revokeObjectURL(intro);intro=''}
+ }
+ audio.addEventListener('playing',()=>{clearTimeout(loadingTimer);musicState(true);musicHint('')});
+ audio.addEventListener('pause',()=>musicState(false));
+ audio.addEventListener('ended',()=>{
+  if(intro&&audio.src===intro){
+   if(fullTrack)useWhole();
+   else if(want)musicHint('音乐加载中…');
+  }
+ });
+ // 逐段校验音乐并边收边播，兼容没有音频 MediaSource 的浏览器。
+ async function loadSong(){
+  if(loading||fullTrack)return;
+  const turn=++generation,controller=new AbortController();
+  loading=true;
+  let timer;
+  const reset=()=>{clearTimeout(timer);timer=setTimeout(()=>controller.abort(),45000)};
+  reset();
+  try{
+   const reply=await fetch('.'+sound.path,{priority:'low',referrerPolicy:'no-referrer',credentials:'omit',signal:controller.signal});
+   if(!reply.ok)throw Error('Audio unavailable');
+   const stream=reply.body?.getReader();
+   let bytes=stream?new Uint8Array(0):new Uint8Array(await reply.arrayBuffer());
+   let src=null,queue=null;
+   const parts=[];
+   const blob=()=>URL.createObjectURL(new Blob(parts,{type:'audio/mpeg'}));
+   if(window.MediaSource?.isTypeSupported('audio/mpeg')){
+    try{
+     src=new MediaSource();
+     const opened=new Promise((resolve,reject)=>{
+      src.addEventListener('sourceopen',resolve,{once:true});
+      setTimeout(()=>reject(Error('Use native playback')),2500);
+     });
+     audio.preload='auto';setSrc(URL.createObjectURL(src));
+     await opened;
+     queue=src.addSourceBuffer('audio/mpeg');
+    }catch{queue=null;readyForSound=false}
+   }
+   for(let i=0;i*sound.chunk<sound.length;i++){
+    const n=Math.min(sound.chunk,sound.length-i*sound.chunk)+28;
+    while(bytes.length<n){
+     if(!stream)throw Error('Truncated music');
+     const v=await stream.read();
+     if(v.done)throw Error('Truncated music');
+     reset();
+     const more=new Uint8Array(bytes.length+v.value.length);
+     more.set(bytes);more.set(v.value,bytes.length);bytes=more;
+    }
+    const part=await unseal(bytes.subarray(0,n),'song/'+i);
+    if(turn!==generation)return;
+    bytes=bytes.slice(n);parts.push(part);
+    if(queue){
+     try{
+      await new Promise((ok,bad)=>{
+       const done=()=>{queue.removeEventListener('error',bad);ok()};
+       queue.addEventListener('updateend',done,{once:true});queue.addEventListener('error',bad,{once:true});
+       queue.appendBuffer(part);
+      });
+     }catch{queue=null}
+    }
+    if(!queue&&!intro&&i>=1&&!audio.currentTime){
+     intro=blob();setSrc(intro,false);
+    }
+   }
+   if(queue&&src.readyState==='open'){
+    src.endOfStream();fullTrack=audio.src;
+   }else{
+    fullTrack=blob();
+    if(!intro||audio.paused||audio.ended)useWhole();
+   }
+  }catch(e){
+   if(turn!==generation)return;
+   controller.abort();readyForSound=false;audio.pause();
+   if(intro){URL.revokeObjectURL(intro);intro=''}
+   if(want)failed(Error('Music unavailable'));
+  }finally{clearTimeout(timer);if(turn===generation)loading=false}
+ }
+ function startMusic(){
+  musicRequested=true;want=true;
+  if(audio.error){readyForSound=false;fullTrack='';loading=false}
+  if(!loading&&!fullTrack)loadSong();
+  play();
+  clearTimeout(loadingTimer);
+  loadingTimer=setTimeout(()=>{if(want&&(audio.paused||audio.readyState<2))musicHint('正在载入音乐，轻点音符可取消')},1400);
+ }
+ function prebuffer(){if(!musicRequested&&!saveData)loadSong()}
+ if(cover.every(ready))prebuffer();else mail.addEventListener('coverready',prebuffer,{once:true});
+ music.onclick=()=>{
+  if(want){want=false;clearTimeout(loadingTimer);audio.pause();musicHint('');musicState(false)}
+  else startMusic();
+ };
+ opener.addEventListener('click',()=>{if(step===0&&!musicRequested)startMusic()});
+ book.addEventListener('scroll',()=>{if(step>=1&&!musicRequested)startMusic()},{passive:true});
+
+}
+addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ const idx={ArrowDown:step+1,ArrowUp:step-1,PageDown:step+1,PageUp:step-1,Home:0,End:4}[e.key];
+ if(idx!==undefined){e.preventDefault();move(idx)}
+ if(current===2&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();nextShot(e.key==='ArrowLeft'?-1:1)}
+});
+let locked=false;
+addEventListener('wheel',e=>{
+ if(book.contains(e.target)||e.ctrlKey||Math.abs(e.deltaY)<3)return;
+ if(!locked){locked=true;move(step+Math.sign(e.deltaY));setTimeout(()=>locked=false,540)}
+},{passive:true});
+book.addEventListener('pointerdown',e=>{start=e.pointerType==='mouse'?e.clientY:null});
+window.addEventListener('pointerup',e=>{if(start!==null&&Math.abs(e.clientY-start)>40){swipe=performance.now();move(step+Math.sign(start-e.clientY))}start=null});
+window.addEventListener('pointercancel',()=>{start=null});
+book.addEventListener('click',e=>{if(e.detail&&performance.now()-swipe<440){e.preventDefault();e.stopPropagation()}},true);
+
+// 相册快门和左右滑动
+function nextShot(dir){
+ if(step!==2||flip.disabled||performance.now()-lastChange<325)return;
+ const target=(shot+dir+photos.length)%photos.length;
+ if(pendingShot===target){
+  if(exhausted(albumPhotos[target]))retryImages();
+  return;
+ }
+ pendingShot=target;
+ stageImages();
+}
+function commitShot(target){
+ pendingShot=null;
+ lastChange=performance.now();
+ const old=photos[shot];shot=target;
+ old.classList.remove('show','arrive');
+ const fresh=photos[shot];fresh.classList.remove('depart');fresh.classList.add('show','arrive');
+ if(!reduce.matches){
+   old.parentNode.insertBefore(old,$('.camera'));
+   old.classList.add('depart');
+   setTimeout(()=>old.classList.remove('depart'),420);
+   const light=$('.glint');light.classList.remove('snap');void light.offsetWidth;light.classList.add('snap');
+   const lens=$('.lens');
+   if(lens.animate)lens.animate([{transform:'scale(1)'},{transform:'scale(.83)'},{transform:'scale(1)'}],{duration:255});
+ }
+ const label=['探个头','看两边','托个腮','笑出声','挥挥手'][shot];
+ flip.setAttribute('aria-label',label+'，按快门看下一张');
+ $('#info').textContent=label+'，第 '+(shot+1)+' 张，共 5 张';
+}
+flip.onclick=()=>nextShot(1);
+flip.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+flip.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>32&&Math.abs(dx)>Math.abs(dy)*1.3){swipe=performance.now();nextShot(dx<0?1:-1)}},{passive:true});
+
+// 喜宴地点、剪贴板和日历
+let timer;
+function showToast(message,delay=2600){
+ clearTimeout(timer);$('.toast').textContent=message;
+ timer=setTimeout(()=>$('.toast').textContent='',delay);
+}
+$('.fallback button').onclick=()=>{$('.fallback').hidden=true};
+$('.copy').onclick=async()=>{
+ const addr=$('.fallback p').textContent;
+ let ok=false;
+ try{
+   if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(addr);ok=true}
+ }catch{}
+ if(!ok){
+   const t=document.createElement('textarea');
+   t.readOnly=true;t.value=addr;t.style.cssText='position:fixed;top:5px;left:0;opacity:.01;font-size:16px';
+   document.body.append(t);t.focus({preventScroll:true});t.select();t.setSelectionRange(0,t.value.length);
+   try{ok=document.execCommand('copy')}catch{}t.remove();
+ }
+ if(ok)showToast('地点已复制');else $('.fallback').hidden=false;
+};
+$('.save').addEventListener('click',()=>{
+ showToast(/MicroMessenger/i.test(navigator.userAgent)?'如未开始下载，请点右上角，选择在浏览器中打开后保存日历。':'打开下载的日历文件，即可添加婚期。',4500);
+});
+
+// 接花祝福及紫白花瓣
+$('.catch').onclick=()=>{
+ const petals=$('.confetti'),message=$('.note');
+ clearTimeout(partyTimer);petals.replaceChildren();
+ message.textContent='愿你常有好事发生～';bouquet.classList.add('blessed');message.classList.add('on');partyTimer=setTimeout(()=>{message.classList.remove('on');bouquet.classList.remove('blessed')},3400);
+ if(reduce.matches||!petals.animate)return;
+ const w=petals.clientWidth,h=petals.clientHeight;
+ for(let i=0;i<43;i++){
+  const n=document.createElement('i');petals.appendChild(n);
+  n.style.background=['#ffffff','#ded0ff','#b697ea','#fffaff','#edddff','#9674ca'][i%6];
+  const a=Math.random(),s=.36+Math.random()*.64,t=Math.random()*360,d=(Math.random()-.62)*w*.94;
+  const f=[],lift=.05+.99*Math.random(),drift=(Math.random()-.5)*h*.13;
+  for(let k=0;k<=17;k++){
+    const r=k/17,x=d*(1-Math.pow(1-r,4))+Math.sin(8*r+i)*20*r,y=(-lift*r+(.94+lift)*r*r)*h+drift*Math.sin(3.14*r);
+    f.push({transform:'translate('+x+'px,'+y+'px) rotate('+(t+450*r)+'deg) rotateY('+(t+720*r)+'deg) scale('+s+')',opacity:k===17?0:1});
+  }
+  const fall=n.animate(f,{duration:2100+a*1970,delay:Math.random()*610,easing:'linear',fill:'both'});fall.onfinish=()=>n.remove();
+ }
+};
+
+}
+const entry=document.getElementById('entry'),message=document.getElementById('message'),retry=document.getElementById('retry');
+const fail=text=>{message.textContent=text;retry.hidden=false};
+retry.onclick=()=>location.reload();
+window.addEventListener('hashchange',()=>location.reload());
+async function openLetter(){
+ const match=/^#([0-9a-f]{32})(?:$|[?&])/i.exec(location.hash);
+ const code=match?match[1]:history.state?.invitation;
+ if(!code||!/^[a-f0-9]{32}$/i.test(code)){message.textContent='请打开收到的完整邀请链接。';return}
+ if(!window.crypto||!crypto.subtle){fail('请复制完整链接，到手机浏览器中打开。');return}
+ try{history.replaceState({invitation:code},'',location.pathname+location.search)}catch{}
+ const keyBytes=new Uint8Array(code.match(/../g).map(v=>parseInt(v,16)));
+ const key=await crypto.subtle.importKey('raw',keyBytes,'AES-GCM',false,['decrypt']);
+ const decode=new TextDecoder(),encode=new TextEncoder();
+ async function unlock(url,label,urgent,signal){
+  const response=await fetch('.'+url,{credentials:'omit',referrerPolicy:'no-referrer',priority:urgent?'high':'low',signal:signal||undefined});
+  if(!response.ok)throw new Error('Request failed');
+  const bytes=new Uint8Array(await response.arrayBuffer());
+  return unseal(bytes,label);
+ }
+ async function unseal(bytes,label){
+  return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12),additionalData:encode.encode('gc-hd-v1/'+label)},key,bytes.subarray(12)));
+ }
+ async function loadCover(){
+  const gzip=typeof DecompressionStream==='function'&&typeof Blob.prototype.stream==='function';
+  const controller=typeof AbortController==='function'?new AbortController():null;
+  const timeout=setTimeout(()=>{if(controller)controller.abort()},30000);
+  let raw;
+  try{
+   raw=await unlock(gzip?'/hd/541df7e6cb3b667fcdc90d1f9ed7a79d.bin':'/hd/5e9411b768f868961e413c17317204b9.bin',gzip?'cover.gz':'cover',true,controller&&controller.signal);
+  }finally{clearTimeout(timeout)}
+  const header=new DataView(raw.buffer);
+  const p=8+header.getUint32(0),q=p+header.getUint32(4);
+  let spec=raw.subarray(8,p);
+  if(gzip){
+   const stream=new Blob([spec]).stream().pipeThrough(new DecompressionStream('gzip'));
+   spec=await new Response(stream).arrayBuffer();
+  }
+  return {pack:JSON.parse(decode.decode(spec)),pictures:[raw.slice(p,q),raw.slice(q)]};
+ }
+ let unlocked;
+ for(let n=0;n<2;n++){
+  try{unlocked=await loadCover();break}
+  catch(e){
+   if(e.name==='OperationError'){fail('链接未能解锁，请复制收到的完整链接重试。');return}
+   if(n===1)throw e;
+   await new Promise(resolve=>setTimeout(resolve,750));
+  }
+ }
+ const {pack,pictures}=unlocked;
+ const readPhoto=async(ref,urgent,signal)=>{
+  const source=pack.photos[ref];
+  if(typeof source==='number')return pictures[source];
+  if(typeof source!=='string'||!source.startsWith('/hd/'))throw new Error('Missing photo');
+  return unlock(source,ref,urgent,signal);
+ };
+ const tpl=document.createElement('template');
+ tpl.innerHTML=pack.body;
+ tpl.content.querySelector('.save').href=URL.createObjectURL(new Blob([pack.ics],{type:'text/calendar;charset=utf-8'}));
+ document.title=pack.title;
+ document.body.insertBefore(tpl.content,entry);
+ startInvitation(readPhoto,pack.sound,unseal);
+ entry.remove();
+}
+openLetter().catch(()=>fail('来信未加载完成，请检查网络后重试。'));
+
+})();
+</script>
+</body></html>
