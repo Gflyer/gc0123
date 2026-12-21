@@ -950,6 +950,9 @@ async function openLetter(){
  };
  const tpl=document.createElement('template');
  tpl.innerHTML=pack.body;
+ // Keep visual, tap and focus order together before inserting the invitation.
+ const actions=tpl.content.querySelector('.feast .acts');
+ actions.appendChild(actions.querySelector('.share'));
 
  document.title=pack.title;
  document.body.insertBefore(tpl.content,entry);
